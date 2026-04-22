@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NexusPlay | A Arena dos Deuses</title>
+    <style>
+        /* RESET e ESTILOS GLOBAIS - MOBILE-FIRST */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0c12;
+            font-family: 'Segoe UI', 'Orbitron', 'Poppins', 'Arial', sans-serif;
+            line-height: 1.4;
+            color: #eef5ff;
+            overflow-x: hidden;
+        }
+
+        /* CONTAINER PRINCIPAL RESPONSIVO */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== HEADER RESPONSIVO ========== */
+        .main-header {
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2f 100%);
+            border-bottom: 3px solid #ff3366;
+            padding: 0 20px;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .logo-area h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(20px, 5vw, 32px);
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ff3366, #ffaa44);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(255,51,102,0.3);
+        }
+
+        .logo-area p {
+            font-size: 10px;
+            color: #9aa2bf;
+            letter-spacing: 1px;
+        }
+
+        /* MENU HAMBURGUER PARA MOBILE */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffaa44;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a {
+            color: #eef5ff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: 0.2s;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #ff6670;
+            border-bottom-color: #ff3366;
+        }
+
+        /* ========== HERO SECTION RESPONSIVA ========== */
+        .hero {
+            background: radial-gradient(circle at 20% 30%, #19212b, #03050b);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+                padding: 70px 40px 80px 40px;
+            }
+        }
+
+        .hero-text {
+            max-width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .hero-text {
+                max-width: 550px;
+            }
+        }
+
+        .hero-text .badge {
+            background: #ff3366;
+            display: inline-block;
+            padding: 6px 18px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(255,51,102,0.4);
+        }
+
+        .hero-text h2 {
+            font-size: clamp(28px, 8vw, 54px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h2 span {
+            color: #ffaa44;
+            text-shadow: 0 0 6px #ffaa44;
+        }
+
+        .hero-text p {
+            font-size: clamp(14px, 4vw, 18px);
+            color: #bdc3e0;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 768px) {
+            .btn-group {
+                justify-content: flex-start;
+            }
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 60px;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        @media (min-width: 768px) {
+            .btn-primary, .btn-secondary {
+                padding: 14px 32px;
+                font-size: 18px;
+            }
+        }
+
+        .btn-primary {
+            background: #ff3366;
+            border: none;
+            color: white;
+            box-shadow: 0 4px 0 #a01e42;
+        }
+
+        .btn-primary:hover {
+            background: #ff5577;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #a01e42;
+        }
+
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a01e42;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #ffaa44;
+            color: #ffdd99;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,170,68,0.1);
+            border-color: #ffcc66;
+            color: #fff0c0;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+        }
+
+        /* ========== FILTROS DE JOGOS ========== */
+        .filter-section {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .filter-btn {
+            background: #181c28;
+            border: 1px solid #2a2f3f;
+            color: #eef5ff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        .filter-btn.active {
+            background: #ff3366;
+            border-color: #ff3366;
+            color: white;
+        }
+
+        .filter-btn:hover {
+            background: #ff3366;
+            border-color: #ff3366;
+        }
+
+        /* ========== JOGOS EM DESTAQUE ========== */
+        .featured {
+            padding: 40px 20px;
+            background: #0f111a;
+        }
+
+        @media (min-width: 768px) {
+            .featured {
+                padding: 70px 40px 60px 40px;
+            }
+        }
+
+        .section-title {
+            font-size: clamp(24px, 6vw, 38px);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .section-title span {
+            color: #ffaa44;
+            border-bottom: 4px solid #ff3366;
+            padding-bottom: 6px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .game-card {
+            background: #181c28;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s ease;
+            border: 1px solid #2a2f3f;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff6680;
+            box-shadow: 0 12px 26px rgba(0,0,0,0.5);
+        }
+
+        .game-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .game-info {
+            padding: 20px 18px 24px;
+        }
+
+        .game-info h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .game-info p {
+            color: #9fa9c9;
+            font-size: 13px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .game-tag {
+            display: inline-block;
+            background: #ff336620;
+            color: #ff7799;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* ========== MODAL DE DETALHES DO JOGO ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #181c28;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            padding: 30px;
+            border: 2px solid #ff3366;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #ff3366;
+        }
+
+        .modal-content h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #ffaa44;
+        }
+
+        .modal-content p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .modal-play-btn {
+            background: #ff3366;
+            border: none;
+            padding: 12px 30px;
+            color: white;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* ========== BANNER PROMO ========== */
+        .promo-banner {
+            background: linear-gradient(90deg, #1a1c2c, #221f32);
+            margin: 20px;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 30px 20px;
+            border-left: 8px solid #ffaa44;
+        }
+
+        @media (min-width: 768px) {
+            .promo-banner {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+                margin: 20px 40px 40px 40px;
+                padding: 20px 40px;
+            }
+        }
+
+        .promo-text h4 {
+            font-size: clamp(18px, 5vw, 28px);
+            font-weight: 700;
+        }
+
+        .promo-text p {
+            font-size: 14px;
+            color: #cdd4f0;
+        }
+
+        .promo-btn {
+            background: #ffaa44;
+            color: #1e1b2c;
+            border: none;
+            font-weight: bold;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .promo-btn {
+                margin-top: 0;
+            }
+        }
+
+        .promo-btn:hover {
+            background: #ffcc66;
+            transform: scale(1.05);
+        }
+
+        /* ========== MELHORES JOGADORES ========== */
+        .rank-section {
+            padding: 30px 20px 50px 20px;
+            background: #0c0e16;
+        }
+
+        @media (min-width: 768px) {
+            .rank-section {
+                padding: 30px 40px 70px 40px;
+            }
+        }
+
+        .rank-header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .rank-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: baseline;
+                margin-bottom: 30px;
+            }
+        }
+
+        .rank-header h3 {
+            font-size: clamp(22px, 5vw, 32px);
+        }
+
+        .rank-header a {
+            color: #ffaa66;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .rank-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #10131e;
+            border-radius: 24px;
+            overflow-x: auto;
+            display: block;
+        }
+
+        .rank-table thead, .rank-table tbody {
+            display: table;
+            width: 100%;
+        }
+
+        .rank-table th, .rank-table td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #22273a;
+            font-size: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .rank-table th, .rank-table td {
+                padding: 18px 20px;
+                font-size: 16px;
+            }
+        }
+
+        .rank-table th {
+            background: #1e2337;
+            color: #ffcc99;
+            font-weight: 700;
+        }
+
+        .rank-number {
+            font-weight: bold;
+            font-size: 16px;
+            width: 50px;
+            color: #ffaa55;
+        }
+
+        .player-name {
+            font-weight: 600;
+        }
+
+        .player-score {
+            font-family: monospace;
+            font-size: 14px;
+            font-weight: bold;
+            color: #66ffcc;
+        }
+
+        @media (min-width: 768px) {
+            .player-score {
+                font-size: 18px;
+            }
+        }
+
+        /* ========== NEWSLETTER ========== */
+        .newsletter {
+            background: #131725;
+            margin: 20px;
+            border-radius: 40px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: inset 0 0 0 1px #2a2f42, 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        @media (min-width: 768px) {
+            .newsletter {
+                margin: 20px 40px 50px 40px;
+                padding: 48px 60px;
+            }
+        }
+
+        .newsletter h3 {
+            font-size: clamp(22px, 5vw, 32px);
+            margin-bottom: 12px;
+        }
+
+        .newsletter p {
+            color: #aeb9db;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        @media (min-width: 500px) {
+            .form-group {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        .form-group input {
+            background: #0b0e18;
+            border: 1px solid #373e5a;
+            padding: 12px 18px;
+            width: 100%;
+            max-width: 320px;
+            border-radius: 60px;
+            font-size: 14px;
+            color: white;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #ff6680;
+        }
+
+        .form-group button {
+            background: #ff3366;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .form-group button:hover {
+            background: #ff5b85;
+            transform: scale(1.02);
+        }
+
+        /* ========== FOOTER ========== */
+        .main-footer {
+            background: #07090f;
+            padding: 30px 20px;
+            border-top: 1px solid #252a3c;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .main-footer {
+                padding: 40px 40px 30px 40px;
+            }
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #ffaa66;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            color: #a0a8ca;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 13px;
+        }
+
+        .footer-col a:hover {
+            color: #ff6680;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            background: #030409;
+            color: #6c7295;
+            font-size: 12px;
+            border-top: 1px solid #1a1e2c;
+        }
+
+        /* TOAST MESSAGE */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff3366;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            z-index: 1100;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* SCROLL ANIMATION */
+        .game-card {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .game-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- CABEÇALHO -->
+    <header class="main-header">
+        <div class="logo-area">
+            <h1>⚡ NEXUSPLAY</h1>
+            <p>REINO DOS JOGADORES</p>
+        </div>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div class="nav-links" id="navLinks">
+            <a href="#" data-section="home">INÍCIO</a>
+            <a href="#" data-section="games">JOGOS</a>
+            <a href="#" data-section="rank">RANKING</a>
+            <a href="#" data-section="community">COMUNIDADE</a>
+            <a href="#" data-section="store">LOJA</a>
+        </div>
+    </header>
+
+    <!-- HERO PRINCIPAL -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <div class="badge">🔥 NOVO MUNDO ABERTO</div>
+            <h2>DOMINE A <span>ARENA</span> <br> DOS DEUSES</h2>
+            <p>Entre no jogo de ação definitivo. Batalhas épicas, gráficos de última geração e uma comunidade que cresce a cada segundo. Derrote seus inimigos e suba no ranking global agora!</p>
+            <div class="btn-group">
+                <button class="btn-primary" id="playNowBtn">JOGAR AGORA</button>
+                <button class="btn-secondary" id="trailerBtn">ASSISTIR TRAILER</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 350'%3E%3Crect width='400' height='350' fill='%231f1a2e'/%3E%3Ccircle cx='200' cy='150' r='60' fill='%23ff6680'/%3E%3Crect x='150' y='220' width='100' height='80' fill='%23ffaa44'/%3E%3Ctext x='200' y='300' text-anchor='middle' fill='white' font-size='20' font-family='monospace'%3EGUERREIRO%3C/text%3E%3C/svg%3E" alt="Personagem Jogo">
+        </div>
+    </section>
+
+    <!-- FILTROS DE JOGOS -->
+    <section class="featured" id="games">
+        <div class="section-title"><span>⚔️ JOGOS EM DESTAQUE ⚔️</span></div>
+        <div class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">TODOS</button>
+                <button class="filter-btn" data-filter="MMORPG">MMORPG</button>
+                <button class="filter-btn" data-filter="FPS">FPS</button>
+                <button class="filter-btn" data-filter="AÇÃO">AÇÃO</button>
+                <button class="filter-btn" data-filter="CORRIDA">CORRIDA</button>
+            </div>
+        </div>
+        <div class="games-grid" id="gamesGrid"></div>
+    </section>
+
+    <!-- BANNER PROMOCIONAL -->
+    <div class="promo-banner">
+        <div class="promo-text">
+            <h4>🏆 PROMOÇÃO DE LANÇAMENTO 🏆</h4>
+            <p>Até 50% de desconto em skins lendárias + bônus de 1000 moedas para novos guerreiros!</p>
+        </div>
+        <button class="promo-btn" id="promoBtn">RESGATAR OFERTA</button>
+    </div>
+
+    <!-- RANKING DOS MELHORES JOGADORES -->
+    <section class="rank-section" id="rank">
+        <div class="rank-header">
+            <h3>🏅 LENDA DOS JOGADORES 🏅</h3>
+            <a href="#" id="rankLink">VER RANKING COMPLETO →</a>
+        </div>
+        <table class="rank-table">
+            <thead>
+                <tr><th>#</th><th>JOGADOR</th><th>PONTOS</th><th>CLASSE</th></tr>
+            </thead>
+            <tbody id="rankTableBody"></tbody>
+        </table>
+    </section>
+
+    <!-- NEWSLETTER E COMUNIDADE -->
+    <div class="newsletter" id="community">
+        <h3>📢 Entre na Irmandade dos Jogadores</h3>
+        <p>Receba códigos secretos, novidades e convites para torneios semanais.</p>
+        <div class="form-group">
+            <input type="email" id="emailInput" placeholder="Seu melhor e-mail gamer">
+            <button id="newsletterBtn">INSCREVER-SE</button>
+        </div>
+    </div>
+
+    <!-- FOOTER COM INFORMAÇÕES -->
+    <footer class="main-footer">
+        <div class="footer-col">
+            <h4>NEXUSPLAY</h4>
+            <ul>
+                <li><a href="#" data-page="about">Sobre nós</a></li>
+                <li><a href="#" data-page="careers">Carreiras</a></li>
+                <li><a href="#" data-page="press">Imprensa</a></li>
+                <li><a href="#" data-page="terms">Termos de serviço</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>JOGOS</h4>
+            <ul>
+                <li><a href="#" data-page="all-games">Todos os jogos</a></li>
+                <li><a href="#" data-page="news">Novidades</a></li>
+                <li><a href="#" data-page="upcoming">Próximos lançamentos</a></li>
+                <li><a href="#" data-page="free">Jogos gratuitos</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>SUPORTE</h4>
+            <ul>
+                <li><a href="#" data-page="help">Central de ajuda</a></li>
+                <li><a href="#" data-page="community">Comunidade</a></li>
+                <li><a href="#" data-page="status">Status dos servidores</a></li>
+                <li><a href="#" data-page="bug">Reportar bug</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>SOCIAL</h4>
+            <ul>
+                <li><a href="#" data-page="discord">Discord</a></li>
+                <li><a href="#" data-page="twitter">Twitter/X</a></li>
+                <li><a href="#" data-page="twitch">Twitch</a></li>
+                <li><a href="#" data-page="youtube">Youtube</a></li>
+            </ul>
+        </div>
+    </footer>
+    <div class="copyright">
+        © 2025 NEXUSPLAY — Todos os direitos reservados. Arena dos Deuses é uma marca registrada. Prepare-se para batalhar!
+    </div>
+</div>
+
+<!-- MODAL DE DETALHES DO JOGO -->
+<div id="gameModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <p><strong>Gênero:</strong> <span id="modalGenre"></span></p>
+        <p><strong>Rating:</strong> ★★★★★ (4.8/5)</p>
+        <button class="modal-play-btn" id="modalPlayBtn">JOGAR AGORA</button>
+    </div>
+</div>
+
+<script>
+    // BANCO DE DADOS DE JOGOS
+    const gamesData = [
+        { id: 1, name: "Shadow Legends", description: "RPG sombrio com combates táticos e heróis lendários. Explore masmorras perigosas e derrote chefes épicos.", genre: "MMORPG", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 170'%3E%3Crect width='280' height='170' fill='%232a1e3c'/%3E%3Ccircle cx='140' cy='85' r='40' fill='%23dd5588'/%3E%3Ctext x='140' y='100' text-anchor='middle' fill='white' font-size='14'%3EShadow%3C/text%3E%3C/svg%3E" },
+        { id: 2, name: "Cyber Strike", description: "FPS futurista com alta velocidade, rivalidades intensas e modo competitivo ranqueado.", genre: "FPS", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 170'%3E%3Crect width='280' height='170' fill='%231f2c2e'/%3E%3Crect x='110' y='70' width='60' height='60' fill='%2344ffaa'/%3E%3Ctext x='140' y='105' text-anchor='middle' fill='black' font-size='12'%3ECyber%3C/text%3E%3C/svg%3E" },
+        { id: 3, name: "Dragonspire", description: "Domine dragões lendários, reconstrua reinos e explore um vasto mundo aberto cheio de mistérios.", genre: "AÇÃO", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 170'%3E%3Crect width='280' height='170' fill='%23261f2a'/%3E%3Cpolygon points='140,50 170,90 140,130 110,90' fill='%23f0aa44'/%3E%3Ctext x='140' y='100' text-anchor='middle' fill='black' font-size='12'%3EDragon%3C/text%3E%3C/svg%3E" },
+        { id: 4, name: "Racing Xtreme", description: "Corridas radicais com nitro infinito, pistas impossíveis e multiplayer online.", genre: "CORRIDA", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 170'%3E%3Crect width='280' height='170' fill='%23141e30'/%3E%3Crect x='60' y='75' width='160' height='20' fill='%2366ccff'/%3E%3Ctext x='140' y='95' text-anchor='middle' fill='black' font-size='12'%3ERacing%3C/text%3E%3C/svg%3E" },
+        { id: 5, name: "Soul Reaver", description: "Ação sobrenatural com combos devastadores e chefes ancestrais.", genre: "AÇÃO", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 170'%3E%3Crect width='280' height='170' fill='%233d1f2a'/%3E%3Cpath d='M140,50 L160,90 L140,130 L120,90 Z' fill='%23aa44ff'/%3E%3Ctext x='140' y='100' text-anchor='middle' fill='white' font-size='12'%3ESoul%3C/text%3E%3C/svg%3E" },
+        { id: 6, name: "Titan Arena", description: "MOBA competitivo com heróis titânicos e batalhas 5v5.", genre: "MMORPG", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 170'%3E%3Crect width='280' height='170' fill='%232a2a1e'/%3E%3Crect x='120' y='60' width='40' height='50' fill='%23ffaa44'/%3E%3Ctext x='140' y='95' text-anchor='middle' fill='black' font-size='12'%3ETitan%3C/text%3E%3C/svg%3E" },
+        { id: 7, name: "Neon Sniper", description: "FPS tático com gráficos neon e precisão cirúrgica.", genre: "FPS", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 170'%3E%3Crect width='280' height='170' fill='%231e2a3c'/%3E%3Cline x1='70' y1='85' x2='210' y2='85' stroke='%2366ffcc' stroke-width='3'/%3E%3Ctext x='140' y='80' text-anchor='middle' fill='white' font-size='12'%3ENeon%3C/text%3E%3C/svg%3E" }
+    ];
+
+    // DADOS DO RANKING
+    const rankingData = [
+        { rank: 1, name: "⚡ Kaelen_SV", points: 12450, class: "Mago Rubro" },
+        { rank: 2, name: "🔥 Nyx_Furia", points: 11870, class: "Assassina Sombria" },
+        { rank: 3, name: "🛡️ Thorin_Stone", points: 10990, class: "Paladino Colossal" },
+        { rank: 4, name: "🎯 MirageX", points: 9540, class: "Arqueiro Fatal" },
+        { rank: 5, name: "🌀 Vex_Core", points: 8210, class: "Mestre das Runas" },
+        { rank: 6, name: "💀 NecroVoid", points: 7890, class: "Necromante" },
+        { rank: 7, name: "✨ LunaStar", points: 7540, class: "Clériga Celestial" },
+        { rank: 8, name: "⚙️ MechaZero", points: 7210, class: "Engenheiro" }
+    ];
+
+    // FUNÇÃO PARA MOSTRAR TOAST
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // RENDERIZAR JOGOS COM FILTRO
+   
